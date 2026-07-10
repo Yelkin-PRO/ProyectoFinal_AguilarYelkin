@@ -1,0 +1,78 @@
+﻿@model ProyectoFinal_AguilarYelkin.Models.Matricula
+
+@{
+    ViewData["Title"] = "Detalle";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow-sm">
+
+        <div class="card-header">
+
+            <h3>Detalle de la Matrícula</h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <dl class="row">
+
+                <dt class="col-sm-3">
+                    Estudiante
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Model.Estudiante?.Nombre @Model.Estudiante?.Apellido
+                </dd>
+
+                <dt class="col-sm-3">
+                    Curso
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Model.Curso?.Nombre
+                </dd>
+
+                <dt class="col-sm-3">
+                    Fecha
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Model.Fecha.ToShortDateString()
+                </dd>
+
+                <dt class="col-sm-3">
+                    Estado
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Model.Estado
+                </dd>
+
+            </dl>
+
+        </div>
+
+        <div class="card-footer text-end">
+
+            <a asp-action="Edit"
+               asp-route-id="@Model.IdMatricula"
+               class="btn btn-primary">
+
+                Editar
+
+            </a>
+
+            <a asp-action="Index"
+               class="btn btn-outline-secondary">
+
+                Volver
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

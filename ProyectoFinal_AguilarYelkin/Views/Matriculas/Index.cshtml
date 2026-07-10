@@ -1,0 +1,120 @@
+﻿@model IEnumerable<ProyectoFinal_AguilarYelkin.Models.Matricula>
+
+@{
+    ViewData["Title"] = "Matrículas";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold">Gestión de Matrículas</h2>
+            <p class="text-muted">
+                Administre las matrículas registradas en el sistema.
+            </p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-primary">
+            Nueva Matrícula
+        </a>
+
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-secondary">
+            No existen matrículas registradas.
+        </div>
+    }
+    else
+    {
+
+        <div class="card shadow-sm">
+
+            <div class="card-body p-0">
+
+                <table class="table table-hover table-striped mb-0">
+
+                    <thead class="table-light">
+
+                        <tr>
+
+                            <th>Estudiante</th>
+                            <th>Curso</th>
+                            <th>Fecha</th>
+                            <th>Estado</th>
+                            <th class="text-center" style="width:250px;">
+                                Acciones
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var item in Model)
+                        {
+
+                            <tr>
+
+                                <td>
+                                    @item.Estudiante?.Nombre @item.Estudiante?.Apellido
+                                </td>
+
+                                <td>
+                                    @item.Curso?.Nombre
+                                </td>
+
+                                <td>
+                                    @item.Fecha.ToShortDateString()
+                                </td>
+
+                                <td>
+                                    @item.Estado
+                                </td>
+
+                                <td class="text-center">
+
+                                    <a asp-action="Details"
+                                       asp-route-id="@item.IdMatricula"
+                                       class="btn btn-outline-secondary btn-sm">
+
+                                        Detalles
+
+                                    </a>
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@item.IdMatricula"
+                                       class="btn btn-outline-primary btn-sm">
+
+                                        Editar
+
+                                    </a>
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@item.IdMatricula"
+                                       class="btn btn-outline-danger btn-sm">
+
+                                        Eliminar
+
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    }
+
+</div>

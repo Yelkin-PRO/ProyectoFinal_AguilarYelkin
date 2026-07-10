@@ -1,0 +1,88 @@
+@model ProyectoFinal_AguilarYelkin.Models.Carrera
+
+@{
+    ViewData["Title"] = "Detalle de la Carrera";
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header">
+
+                    <h3 class="mb-0">Detalle de la Carrera</h3>
+
+                </div>
+
+                <div class="card-body">
+
+                    <p class="text-muted">
+                        Información registrada para la carrera seleccionada.
+                    </p>
+
+                    <hr />
+
+                    <div class="row mb-3">
+
+                        <div class="col-md-3 fw-bold">
+
+                            Nombre
+
+                        </div>
+
+                        <div class="col-md-9">
+
+                            @Html.DisplayFor(model => model.Nombre)
+
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-3 fw-bold">
+
+                            Descripción
+
+                        </div>
+
+                        <div class="col-md-9">
+
+                            @Html.DisplayFor(model => model.Descripcion)
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="card-footer text-end">
+
+                    <a asp-action="Edit"
+                       asp-route-id="@Model.IdCarrera"
+                       class="btn btn-primary">
+
+                        Editar
+
+                    </a>
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+
+                        Volver
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

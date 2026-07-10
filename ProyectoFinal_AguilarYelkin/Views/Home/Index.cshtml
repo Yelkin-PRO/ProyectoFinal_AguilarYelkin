@@ -1,0 +1,147 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="text-center mt-5">
+
+    <h1 class="display-4 fw-bold">
+
+        Sistema de Matrículas Universitario
+
+    </h1>
+
+    <p class="lead text-muted">
+
+        Bienvenido al sistema de administración académica.
+
+    </p>
+
+</div>
+
+<div class="row mt-5 g-4">
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body text-center">
+
+                <h4>Carreras</h4>
+
+                <p>Administrar carreras registradas.</p>
+
+                <a asp-controller="Carreras"
+                   asp-action="Index"
+                   class="btn btn-primary">
+
+                    Ir
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body text-center">
+
+                <h4>Docentes</h4>
+
+                <p>Administrar docentes.</p>
+
+                <a asp-controller="Docentes"
+                   asp-action="Index"
+                   class="btn btn-primary">
+
+                    Ir
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body text-center">
+
+                <h4>Cursos</h4>
+
+                <p>Administrar cursos.</p>
+
+                <a asp-controller="Cursos"
+                   asp-action="Index"
+                   class="btn btn-primary">
+
+                    Ir
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="row mt-4 g-4">
+
+    <div class="col-md-6">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body text-center">
+
+                <h4>Estudiantes</h4>
+
+                <p>Administrar estudiantes.</p>
+
+                <a asp-controller="Estudiantes"
+                   asp-action="Index"
+                   class="btn btn-primary">
+
+                    Ir
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body text-center">
+
+                <h4>Matrículas</h4>
+
+                <p>Administrar matrículas.</p>
+
+                <a asp-controller="Matriculas"
+                   asp-action="Index"
+                   class="btn btn-primary">
+
+                    Ir
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

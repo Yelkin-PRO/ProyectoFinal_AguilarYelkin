@@ -1,0 +1,91 @@
+﻿@model ProyectoFinal_AguilarYelkin.Models.Matricula
+
+@{
+    ViewData["Title"] = "Eliminar";
+}
+
+<div class="container mt-4">
+
+    <div class="card border-danger shadow-sm">
+
+        <div class="card-header bg-danger text-white">
+
+            <h3>Eliminar Matrícula</h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <p>
+
+                ¿Está seguro de eliminar esta matrícula?
+
+            </p>
+
+            <hr />
+
+            <dl class="row">
+
+                <dt class="col-sm-3">
+                    Estudiante
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Model.Estudiante?.Nombre @Model.Estudiante?.Apellido
+                </dd>
+
+                <dt class="col-sm-3">
+                    Curso
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Model.Curso?.Nombre
+                </dd>
+
+                <dt class="col-sm-3">
+                    Fecha
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Model.Fecha.ToShortDateString()
+                </dd>
+
+                <dt class="col-sm-3">
+                    Estado
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Model.Estado
+                </dd>
+
+            </dl>
+
+        </div>
+
+        <div class="card-footer text-end">
+
+            <form asp-action="Delete">
+
+                <input type="hidden"
+                       asp-for="IdMatricula" />
+
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+
+                    Cancelar
+
+                </a>
+
+                <button class="btn btn-danger">
+
+                    Eliminar
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

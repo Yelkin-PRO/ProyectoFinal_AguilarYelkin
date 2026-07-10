@@ -1,0 +1,90 @@
+@model ProyectoFinal_AguilarYelkin.Models.Carrera
+
+@{
+    ViewData["Title"] = "Eliminar Carrera";
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="card border-danger shadow-sm">
+
+                <div class="card-header bg-danger text-white">
+
+                    <h3 class="mb-0">
+
+                        Eliminar Carrera
+
+                    </h3>
+
+                </div>
+
+                <div class="card-body">
+
+                    <p class="mb-4">
+
+                        ¿Está seguro de que desea eliminar esta carrera?
+
+                    </p>
+
+                    <dl class="row">
+
+                        <dt class="col-sm-3">
+
+                            Nombre
+
+                        </dt>
+
+                        <dd class="col-sm-9">
+
+                            @Html.DisplayFor(model => model.Nombre)
+
+                        </dd>
+
+                        <dt class="col-sm-3">
+
+                            Descripción
+
+                        </dt>
+
+                        <dd class="col-sm-9">
+
+                            @Html.DisplayFor(model => model.Descripcion)
+
+                        </dd>
+
+                    </dl>
+
+                </div>
+
+                <div class="card-footer text-end">
+
+                    <form asp-action="Delete">
+
+                        <input type="hidden" asp-for="IdCarrera" />
+
+                        <a asp-action="Index"
+                           class="btn btn-outline-secondary">
+
+                            Cancelar
+
+                        </a>
+
+                        <input type="submit"
+                               value="Eliminar"
+                               class="btn btn-danger" />
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
