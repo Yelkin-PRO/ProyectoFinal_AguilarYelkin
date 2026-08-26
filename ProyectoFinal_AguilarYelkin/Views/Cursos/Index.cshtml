@@ -18,11 +18,12 @@
 
         </div>
 
-        <a asp-action="Create" class="btn btn-primary">
-
-            Nuevo Curso
-
-        </a>
+        @if (User.IsInRole("Administrador"))
+        {
+            <a asp-action="Create" class="btn btn-primary">
+                Nuevo Curso
+            </a>
+        }
 
     </div>
 
@@ -36,7 +37,6 @@
     }
     else
     {
-
         <div class="card shadow-sm">
 
             <div class="card-body p-0">
@@ -73,27 +73,19 @@
                             <tr>
 
                                 <td>
-
                                     @item.Nombre
-
                                 </td>
 
                                 <td>
-
                                     @item.Creditos
-
                                 </td>
 
                                 <td>
-
                                     @item.Carrera?.Nombre
-
                                 </td>
 
                                 <td>
-
                                     @item.Docente?.Nombre
-
                                 </td>
 
                                 <td class="text-center">
@@ -106,21 +98,24 @@
 
                                     </a>
 
-                                    <a asp-action="Edit"
-                                       asp-route-id="@item.IdCurso"
-                                       class="btn btn-outline-primary btn-sm">
+                                    @if (User.IsInRole("Administrador"))
+                                    {
+                                        <a asp-action="Edit"
+                                           asp-route-id="@item.IdCurso"
+                                           class="btn btn-outline-primary btn-sm">
 
-                                        Editar
+                                            Editar
 
-                                    </a>
+                                        </a>
 
-                                    <a asp-action="Delete"
-                                       asp-route-id="@item.IdCurso"
-                                       class="btn btn-outline-danger btn-sm">
+                                        <a asp-action="Delete"
+                                           asp-route-id="@item.IdCurso"
+                                           class="btn btn-outline-danger btn-sm">
 
-                                        Eliminar
+                                            Eliminar
 
-                                    </a>
+                                        </a>
+                                    }
 
                                 </td>
 
@@ -135,7 +130,6 @@
             </div>
 
         </div>
-
     }
 
 </div>

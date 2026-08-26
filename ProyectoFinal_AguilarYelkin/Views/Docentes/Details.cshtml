@@ -1,49 +1,93 @@
 @model ProyectoFinal_AguilarYelkin.Models.Docente
 
 @{
-    ViewData["Title"] = "Detalle";
+    ViewData["Title"] = "Detalles del Docente";
 }
 
 <div class="container mt-4">
 
-    <div class="card shadow-sm">
+    <div class="row justify-content-center">
 
-        <div class="card-header">
-            <h3>Detalle del Docente</h3>
-        </div>
+        <div class="col-md-8">
 
-        <div class="card-body">
+            <div class="card shadow-sm">
 
-            <dl class="row">
+                <div class="card-header">
+                    <h3 class="mb-0">Detalles del Docente</h3>
+                </div>
 
-                <dt class="col-sm-3">Nombre</dt>
-                <dd class="col-sm-9">@Model.Nombre</dd>
+                <div class="card-body">
 
-                <dt class="col-sm-3">Apellido</dt>
-                <dd class="col-sm-9">@Model.Apellido</dd>
+                    <h2 class="mb-4">
+                        @Model.Nombre @Model.Apellido
+                    </h2>
 
-                <dt class="col-sm-3">Correo</dt>
-                <dd class="col-sm-9">@Model.Correo</dd>
+                    <div class="row border-bottom py-3">
 
-                <dt class="col-sm-3">Especialidad</dt>
-                <dd class="col-sm-9">@Model.Especialidad</dd>
+                        <div class="col-md-5 fw-bold">
+                            Nombre
+                        </div>
 
-            </dl>
+                        <div class="col-md-7">
+                            @Model.Nombre
+                        </div>
 
-        </div>
+                    </div>
 
-        <div class="card-footer text-end">
+                    <div class="row border-bottom py-3">
 
-            <a asp-action="Edit"
-               asp-route-id="@Model.IdDocente"
-               class="btn btn-primary">
-                Editar
-            </a>
+                        <div class="col-md-5 fw-bold">
+                            Apellido
+                        </div>
 
-            <a asp-action="Index"
-               class="btn btn-outline-secondary">
-                Volver
-            </a>
+                        <div class="col-md-7">
+                            @Model.Apellido
+                        </div>
+
+                    </div>
+
+                    <div class="row border-bottom py-3">
+
+                        <div class="col-md-5 fw-bold">
+                            Correo electronico
+                        </div>
+
+                        <div class="col-md-7">
+                            @Model.Correo
+                        </div>
+
+                    </div>
+
+                    <div class="row py-3">
+
+                        <div class="col-md-5 fw-bold">
+                            Especialidad
+                        </div>
+
+                        <div class="col-md-7">
+                            @Model.Especialidad
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="card-footer d-flex justify-content-between">
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Volver
+                    </a>
+
+                    <a asp-action="Edit"
+                       asp-route-id="@Model.IdDocente"
+                       class="btn btn-primary">
+                        Editar Docente
+                    </a>
+
+                </div>
+
+            </div>
 
         </div>
 

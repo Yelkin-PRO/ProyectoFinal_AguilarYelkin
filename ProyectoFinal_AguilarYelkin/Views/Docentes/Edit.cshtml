@@ -13,50 +13,98 @@
             <div class="card shadow-sm">
 
                 <div class="card-header">
-                    <h3>Editar Docente</h3>
+                    <h3 class="mb-0">Editar Docente</h3>
                 </div>
 
                 <div class="card-body">
 
+                    <p class="text-muted">
+                        Modifique la informacion del docente.
+                    </p>
+
                     <form asp-action="Edit">
 
-                        <input type="hidden" asp-for="IdDocente" />
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
 
-                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <input type="hidden"
+                               asp-for="IdDocente" />
 
                         <div class="mb-3">
-                            <label asp-for="Nombre"></label>
-                            <input asp-for="Nombre" class="form-control" />
-                            <span asp-validation-for="Nombre" class="text-danger"></span>
+
+                            <label asp-for="Nombre"
+                                   class="form-label">
+                                Nombre
+                            </label>
+
+                            <input asp-for="Nombre"
+                                   class="form-control" />
+
+                            <span asp-validation-for="Nombre"
+                                  class="text-danger">
+                            </span>
+
                         </div>
 
                         <div class="mb-3">
-                            <label asp-for="Apellido"></label>
-                            <input asp-for="Apellido" class="form-control" />
-                            <span asp-validation-for="Apellido" class="text-danger"></span>
+
+                            <label asp-for="Apellido"
+                                   class="form-label">
+                                Apellido
+                            </label>
+
+                            <input asp-for="Apellido"
+                                   class="form-control" />
+
+                            <span asp-validation-for="Apellido"
+                                  class="text-danger">
+                            </span>
+
                         </div>
 
                         <div class="mb-3">
-                            <label asp-for="Correo"></label>
-                            <input asp-for="Correo" class="form-control" />
-                            <span asp-validation-for="Correo" class="text-danger"></span>
+
+                            <label asp-for="Correo"
+                                   class="form-label">
+                                Correo electronico
+                            </label>
+
+                            <input asp-for="Correo"
+                                   class="form-control" />
+
+                            <span asp-validation-for="Correo"
+                                  class="text-danger">
+                            </span>
+
                         </div>
 
                         <div class="mb-4">
-                            <label asp-for="Especialidad"></label>
-                            <input asp-for="Especialidad" class="form-control" />
-                            <span asp-validation-for="Especialidad" class="text-danger"></span>
+
+                            <label asp-for="Especialidad"
+                                   class="form-label">
+                                Especialidad
+                            </label>
+
+                            <input asp-for="Especialidad"
+                                   class="form-control" />
+
+                            <span asp-validation-for="Especialidad"
+                                  class="text-danger">
+                            </span>
+
                         </div>
 
                         <div class="d-flex justify-content-between">
 
                             <a asp-action="Index"
                                class="btn btn-outline-secondary">
-                                Cancelar
+                                Volver
                             </a>
 
-                            <button class="btn btn-primary">
-                                Actualizar Docente
+                            <button type="submit"
+                                    class="btn btn-primary">
+                                Guardar cambios
                             </button>
 
                         </div>
@@ -74,7 +122,9 @@
 </div>
 
 @section Scripts {
+
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
+
 }

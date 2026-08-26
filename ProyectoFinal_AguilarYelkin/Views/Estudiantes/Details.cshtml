@@ -1,61 +1,119 @@
 ﻿@model ProyectoFinal_AguilarYelkin.Models.Estudiante
 
 @{
-    ViewData["Title"] = "Detalle";
+    ViewData["Title"] = "Detalles del Estudiante";
 }
 
 <div class="container mt-4">
 
-    <div class="card shadow-sm">
+    <div class="row justify-content-center">
 
-        <div class="card-header">
+        <div class="col-md-8">
 
-            <h3>Detalle del Estudiante</h3>
+            <div class="card shadow-sm">
 
-        </div>
+                <div class="card-header">
+                    <h3 class="mb-0">Detalles del Estudiante</h3>
+                </div>
 
-        <div class="card-body">
+                <div class="card-body">
 
-            <dl class="row">
+                    <h2 class="mb-4">
+                        @Model.Nombre @Model.Apellido
+                    </h2>
 
-                <dt class="col-sm-3">Nombre</dt>
-                <dd class="col-sm-9">@Model.Nombre</dd>
+                    <div class="row border-bottom py-3">
 
-                <dt class="col-sm-3">Apellido</dt>
-                <dd class="col-sm-9">@Model.Apellido</dd>
+                        <div class="col-md-5 fw-bold">
+                            Nombre
+                        </div>
 
-                <dt class="col-sm-3">Cédula</dt>
-                <dd class="col-sm-9">@Model.Cedula</dd>
+                        <div class="col-md-7">
+                            @Model.Nombre
+                        </div>
 
-                <dt class="col-sm-3">Correo</dt>
-                <dd class="col-sm-9">@Model.Correo</dd>
+                    </div>
 
-                <dt class="col-sm-3">Teléfono</dt>
-                <dd class="col-sm-9">@Model.Telefono</dd>
+                    <div class="row border-bottom py-3">
 
-                <dt class="col-sm-3">Carrera</dt>
-                <dd class="col-sm-9">@Model.Carrera?.Nombre</dd>
+                        <div class="col-md-5 fw-bold">
+                            Apellido
+                        </div>
 
-            </dl>
+                        <div class="col-md-7">
+                            @Model.Apellido
+                        </div>
 
-        </div>
+                    </div>
 
-        <div class="card-footer text-end">
+                    <div class="row border-bottom py-3">
 
-            <a asp-action="Edit"
-               asp-route-id="@Model.IdEstudiante"
-               class="btn btn-primary">
+                        <div class="col-md-5 fw-bold">
+                            Cedula
+                        </div>
 
-                Editar
+                        <div class="col-md-7">
+                            @Model.Cedula
+                        </div>
 
-            </a>
+                    </div>
 
-            <a asp-action="Index"
-               class="btn btn-outline-secondary">
+                    <div class="row border-bottom py-3">
 
-                Volver
+                        <div class="col-md-5 fw-bold">
+                            Correo electronico
+                        </div>
 
-            </a>
+                        <div class="col-md-7">
+                            @Model.Correo
+                        </div>
+
+                    </div>
+
+                    <div class="row border-bottom py-3">
+
+                        <div class="col-md-5 fw-bold">
+                            Telefono
+                        </div>
+
+                        <div class="col-md-7">
+                            @(string.IsNullOrWhiteSpace(Model.Telefono)
+                                ? "No registrado"
+                                : Model.Telefono)
+                        </div>
+
+                    </div>
+
+                    <div class="row py-3">
+
+                        <div class="col-md-5 fw-bold">
+                            Carrera
+                        </div>
+
+                        <div class="col-md-7">
+                            @(Model.Carrera?.Nombre ?? "Sin carrera")
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="card-footer d-flex justify-content-between">
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Volver
+                    </a>
+
+                    <a asp-action="Edit"
+                       asp-route-id="@Model.IdEstudiante"
+                       class="btn btn-primary">
+                        Editar Estudiante
+                    </a>
+
+                </div>
+
+            </div>
 
         </div>
 

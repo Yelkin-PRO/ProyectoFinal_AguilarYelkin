@@ -14,9 +14,12 @@
             </p>
         </div>
 
-        <a asp-action="Create" class="btn btn-primary">
-            Nueva Carrera
-        </a>
+        @if (User.IsInRole("Administrador"))
+        {
+            <a asp-action="Create" class="btn btn-primary">
+                Nueva Carrera
+            </a>
+        }
     </div>
 
     @if (!Model.Any())
@@ -82,17 +85,24 @@
                                         Detalles
                                     </a>
 
-                                    <a asp-action="Edit"
-                                       asp-route-id="@item.IdCarrera"
-                                       class="btn btn-outline-primary btn-sm">
-                                        Editar
-                                    </a>
+                                    @if (User.IsInRole("Administrador") ||
+                                         User.IsInRole("Docente"))
+                                    {
+                                        <a asp-action="Edit"
+                                           asp-route-id="@item.IdCarrera"
+                                           class="btn btn-outline-primary btn-sm">
+                                            Editar
+                                        </a>
+                                    }
 
-                                    <a asp-action="Delete"
-                                       asp-route-id="@item.IdCarrera"
-                                       class="btn btn-outline-danger btn-sm">
-                                        Eliminar
-                                    </a>
+                                    @if (User.IsInRole("Administrador"))
+                                    {
+                                        <a asp-action="Delete"
+                                           asp-route-id="@item.IdCarrera"
+                                           class="btn btn-outline-danger btn-sm">
+                                            Eliminar
+                                        </a>
+                                    }
 
                                 </td>
 

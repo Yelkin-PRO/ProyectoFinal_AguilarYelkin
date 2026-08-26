@@ -2,146 +2,377 @@
     ViewData["Title"] = "Inicio";
 }
 
-<div class="text-center mt-5">
+<div class="container mt-4">
 
-    <h1 class="display-4 fw-bold">
+    <!-- ========================= -->
+    <!-- ENCABEZADO -->
+    <!-- ========================= -->
 
-        Sistema de Matrículas Universitario
+    <div class="mb-4">
 
-    </h1>
+        <h1 class="fw-bold">
+            Sistema de Matriculas Universitario
+        </h1>
 
-    <p class="lead text-muted">
+        <p class="text-muted">
+            Bienvenido al sistema de gestion academica.
+            Desde aqui puede consultar y administrar la informacion
+            academica de la institucion.
+        </p>
 
-        Bienvenido al sistema de administración académica.
+    </div>
 
-    </p>
 
-</div>
+    <!-- ========================= -->
+    <!-- USUARIO -->
+    <!-- ========================= -->
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div class="alert alert-light border shadow-sm mb-4">
 
-<div class="row mt-5 g-4">
+            <strong>Usuario conectado:</strong>
+            @User.Identity.Name
 
-    <div class="col-md-4">
+            <br />
 
-        <div class="card shadow-sm">
+            <strong>Rol:</strong>
 
-            <div class="card-body text-center">
+            @if (User.IsInRole("Administrador"))
+            {
+                <span>Administrador</span>
+            }
+            else if (User.IsInRole("Docente"))
+            {
+                <span>Docente</span>
+            }
+            else if (User.IsInRole("Estudiante"))
+            {
+                <span>Estudiante</span>
+            }
 
-                <h4>Carreras</h4>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info shadow-sm mb-4">
 
-                <p>Administrar carreras registradas.</p>
+            <strong>Bienvenido.</strong>
+            Para acceder a las funciones del sistema,
+            debe iniciar sesion.
 
-                <a asp-controller="Carreras"
-                   asp-action="Index"
+            <div class="mt-3">
+
+                <a asp-area="Identity"
+                   asp-page="/Account/Login"
                    class="btn btn-primary">
 
-                    Ir
+                    Iniciar sesion
+
+                </a>
+
+                <a asp-area="Identity"
+                   asp-page="/Account/Register"
+                   class="btn btn-outline-secondary ms-2">
+
+                    Registrarse
 
                 </a>
 
             </div>
 
         </div>
+    }
 
-    </div>
 
-    <div class="col-md-4">
+    <!-- ========================= -->
+    <!-- RESUMEN DEL SISTEMA -->
+    <!-- ========================= -->
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <h3 class="mb-3">
+            Resumen del sistema
+        </h3>
 
-        <div class="card shadow-sm">
+        <div class="row g-4 mb-5">
 
-            <div class="card-body text-center">
+            <div class="col-md-6 col-lg-4">
 
-                <h4>Docentes</h4>
+                <div class="card shadow-sm h-100">
 
-                <p>Administrar docentes.</p>
+                    <div class="card-body text-center">
 
-                <a asp-controller="Docentes"
-                   asp-action="Index"
-                   class="btn btn-primary">
+                        <h5 class="text-muted">
+                            Carreras
+                        </h5>
 
-                    Ir
+                        <h2 class="fw-bold">
+                            @ViewBag.Carreras
+                        </h2>
 
-                </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-body text-center">
+
+                        <h5 class="text-muted">
+                            Docentes
+                        </h5>
+
+                        <h2 class="fw-bold">
+                            @ViewBag.Docentes
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-body text-center">
+
+                        <h5 class="text-muted">
+                            Cursos
+                        </h5>
+
+                        <h2 class="fw-bold">
+                            @ViewBag.Cursos
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-body text-center">
+
+                        <h5 class="text-muted">
+                            Estudiantes
+                        </h5>
+
+                        <h2 class="fw-bold">
+                            @ViewBag.Estudiantes
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-body text-center">
+
+                        <h5 class="text-muted">
+                            Matriculas
+                        </h5>
+
+                        <h2 class="fw-bold">
+                            @ViewBag.Matriculas
+                        </h2>
+
+                    </div>
+
+                </div>
 
             </div>
 
         </div>
 
-    </div>
 
-    <div class="col-md-4">
+        <!-- ========================= -->
+        <!-- ACCESOS RAPIDOS -->
+        <!-- ========================= -->
 
-        <div class="card shadow-sm">
+        <h3 class="mb-3">
+            Accesos rapidos
+        </h3>
 
-            <div class="card-body text-center">
+        <div class="row g-4">
 
-                <h4>Cursos</h4>
 
-                <p>Administrar cursos.</p>
+            <!-- CARRERAS -->
 
-                <a asp-controller="Cursos"
-                   asp-action="Index"
-                   class="btn btn-primary">
+            <div class="col-md-6 col-lg-4">
 
-                    Ir
+                <div class="card shadow-sm h-100">
 
-                </a>
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            Carreras
+                        </h5>
+
+                        <p class="card-text text-muted">
+                            Consulta y gestion de las carreras
+                            disponibles en la institucion.
+                        </p>
+
+                        <a asp-controller="Carreras"
+                           asp-action="Index"
+                           class="btn btn-primary">
+
+                            Ver carreras
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DOCENTES -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            Docentes
+                        </h5>
+
+                        <p class="card-text text-muted">
+                            Consulta de los docentes registrados
+                            en el sistema.
+                        </p>
+
+                        <a asp-controller="Docentes"
+                           asp-action="Index"
+                           class="btn btn-primary">
+
+                            Ver docentes
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CURSOS -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            Cursos
+                        </h5>
+
+                        <p class="card-text text-muted">
+                            Consulta de cursos, carreras y
+                            docentes asignados.
+                        </p>
+
+                        <a asp-controller="Cursos"
+                           asp-action="Index"
+                           class="btn btn-primary">
+
+                            Ver cursos
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ESTUDIANTES -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            Estudiantes
+                        </h5>
+
+                        <p class="card-text text-muted">
+                            Consulta de estudiantes y carreras
+                            asociadas.
+                        </p>
+
+                        <a asp-controller="Estudiantes"
+                           asp-action="Index"
+                           class="btn btn-primary">
+
+                            Ver estudiantes
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MATRICULAS -->
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            Matriculas
+                        </h5>
+
+                        <p class="card-text text-muted">
+                            Consulta de las matriculas de
+                            estudiantes en los cursos.
+                        </p>
+
+                        <a asp-controller="Matriculas"
+                           asp-action="Index"
+                           class="btn btn-primary">
+
+                            Ver matriculas
+
+                        </a>
+
+                    </div>
+
+                </div>
 
             </div>
 
         </div>
-
-    </div>
-    <!-- Cambio para Pull Request 1 -->
-</div>
-
-<div class="row mt-4 g-4">
-
-    <div class="col-md-6">
-
-        <div class="card shadow-sm">
-
-            <div class="card-body text-center">
-
-                <h4>Estudiantes</h4>
-
-                <p>Administrar estudiantes.</p>
-
-                <a asp-controller="Estudiantes"
-                   asp-action="Index"
-                   class="btn btn-primary">
-
-                    Ir
-
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <div class="col-md-6">
-
-        <div class="card shadow-sm">
-
-            <div class="card-body text-center">
-
-                <h4>Matrículas</h4>
-
-                <p>Administrar matrículas.</p>
-
-                <a asp-controller="Matriculas"
-                   asp-action="Index"
-                   class="btn btn-primary">
-
-                    Ir
-
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
+    }
 
 </div>

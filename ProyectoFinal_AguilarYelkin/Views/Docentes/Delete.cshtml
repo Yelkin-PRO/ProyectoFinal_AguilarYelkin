@@ -1,59 +1,108 @@
 @model ProyectoFinal_AguilarYelkin.Models.Docente
 
 @{
-    ViewData["Title"] = "Eliminar";
+    ViewData["Title"] = "Eliminar Docente";
 }
 
 <div class="container mt-4">
 
-    <div class="card border-danger shadow-sm">
+    <div class="row justify-content-center">
 
-        <div class="card-header bg-danger text-white">
+        <div class="col-md-8">
 
-            <h3>Eliminar Docente</h3>
+            <div class="card shadow-sm">
 
-        </div>
+                <div class="card-header">
 
-        <div class="card-body">
+                    <h3 class="mb-0">Eliminar Docente</h3>
 
-            <p>¿Está seguro que desea eliminar este docente?</p>
+                </div>
 
-            <hr />
+                <div class="card-body">
 
-            <dl class="row">
+                    <h2 class="mb-3">
+                        @Model.Nombre @Model.Apellido
+                    </h2>
 
-                <dt class="col-sm-3">Nombre</dt>
-                <dd class="col-sm-9">@Model.Nombre</dd>
+                    <p class="text-muted">
+                        ¿Esta seguro de que desea eliminar este docente?
+                        Esta accion no se puede deshacer.
+                    </p>
 
-                <dt class="col-sm-3">Apellido</dt>
-                <dd class="col-sm-9">@Model.Apellido</dd>
+                    <hr />
 
-                <dt class="col-sm-3">Correo</dt>
-                <dd class="col-sm-9">@Model.Correo</dd>
+                    <div class="row border-bottom py-3">
 
-                <dt class="col-sm-3">Especialidad</dt>
-                <dd class="col-sm-9">@Model.Especialidad</dd>
+                        <div class="col-md-5 fw-bold">
+                            Nombre
+                        </div>
 
-            </dl>
+                        <div class="col-md-7">
+                            @Model.Nombre
+                        </div>
 
-        </div>
+                    </div>
 
-        <div class="card-footer text-end">
+                    <div class="row border-bottom py-3">
 
-            <form asp-action="Delete">
+                        <div class="col-md-5 fw-bold">
+                            Apellido
+                        </div>
 
-                <input type="hidden" asp-for="IdDocente" />
+                        <div class="col-md-7">
+                            @Model.Apellido
+                        </div>
 
-                <a asp-action="Index"
-                   class="btn btn-outline-secondary">
-                    Cancelar
-                </a>
+                    </div>
 
-                <button class="btn btn-danger">
-                    Eliminar
-                </button>
+                    <div class="row border-bottom py-3">
 
-            </form>
+                        <div class="col-md-5 fw-bold">
+                            Correo electronico
+                        </div>
+
+                        <div class="col-md-7">
+                            @Model.Correo
+                        </div>
+
+                    </div>
+
+                    <div class="row py-3">
+
+                        <div class="col-md-5 fw-bold">
+                            Especialidad
+                        </div>
+
+                        <div class="col-md-7">
+                            @Model.Especialidad
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="card-footer d-flex justify-content-between">
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Cancelar
+                    </a>
+
+                    <form asp-action="Delete">
+
+                        <input type="hidden"
+                               asp-for="IdDocente" />
+
+                        <button type="submit"
+                                class="btn btn-danger">
+                            Eliminar Docente
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
 
         </div>
 

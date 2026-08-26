@@ -1,88 +1,113 @@
 ﻿@model ProyectoFinal_AguilarYelkin.Models.Matricula
 
 @{
-    ViewData["Title"] = "Eliminar";
+    ViewData["Title"] = "Eliminar Matricula";
 }
 
 <div class="container mt-4">
 
-    <div class="card border-danger shadow-sm">
+    <div class="row justify-content-center">
 
-        <div class="card-header bg-danger text-white">
+        <div class="col-md-8">
 
-            <h3>Eliminar Matrícula</h3>
+            <div class="card shadow-sm">
 
-        </div>
+                <div class="card-header">
+                    <h3 class="mb-0">Eliminar Matricula</h3>
+                </div>
 
-        <div class="card-body">
+                <div class="card-body">
 
-            <p>
+                    <h2 class="mb-3">
+                        Matricula #@Model.IdMatricula
+                    </h2>
 
-                ¿Está seguro de eliminar esta matrícula?
+                    <p class="text-muted">
+                        ¿Esta seguro de que desea eliminar esta matricula?
+                        Esta accion no se puede deshacer.
+                    </p>
 
-            </p>
+                    <hr />
 
-            <hr />
+                    <div class="row border-bottom py-3">
 
-            <dl class="row">
+                        <div class="col-md-5 fw-bold">
+                            Estudiante
+                        </div>
 
-                <dt class="col-sm-3">
-                    Estudiante
-                </dt>
+                        <div class="col-md-7">
 
-                <dd class="col-sm-9">
-                    @Model.Estudiante?.Nombre @Model.Estudiante?.Apellido
-                </dd>
+                            @(Model.Estudiante != null
+                                ? Model.Estudiante.Nombre + " " +
+                                  Model.Estudiante.Apellido
+                                : "Sin estudiante")
 
-                <dt class="col-sm-3">
-                    Curso
-                </dt>
+                        </div>
 
-                <dd class="col-sm-9">
-                    @Model.Curso?.Nombre
-                </dd>
+                    </div>
 
-                <dt class="col-sm-3">
-                    Fecha
-                </dt>
+                    <div class="row border-bottom py-3">
 
-                <dd class="col-sm-9">
-                    @Model.Fecha.ToShortDateString()
-                </dd>
+                        <div class="col-md-5 fw-bold">
+                            Curso
+                        </div>
 
-                <dt class="col-sm-3">
-                    Estado
-                </dt>
+                        <div class="col-md-7">
 
-                <dd class="col-sm-9">
-                    @Model.Estado
-                </dd>
+                            @(Model.Curso?.Nombre ?? "Sin curso")
 
-            </dl>
+                        </div>
 
-        </div>
+                    </div>
 
-        <div class="card-footer text-end">
+                    <div class="row border-bottom py-3">
 
-            <form asp-action="Delete">
+                        <div class="col-md-5 fw-bold">
+                            Fecha de matricula
+                        </div>
 
-                <input type="hidden"
-                       asp-for="IdMatricula" />
+                        <div class="col-md-7">
+                            @Model.Fecha.ToString("dd/MM/yyyy")
+                        </div>
 
-                <a asp-action="Index"
-                   class="btn btn-outline-secondary">
+                    </div>
 
-                    Cancelar
+                    <div class="row py-3">
 
-                </a>
+                        <div class="col-md-5 fw-bold">
+                            Estado
+                        </div>
 
-                <button class="btn btn-danger">
+                        <div class="col-md-7">
+                            @Model.Estado
+                        </div>
 
-                    Eliminar
+                    </div>
 
-                </button>
+                </div>
 
-            </form>
+                <div class="card-footer d-flex justify-content-between">
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Cancelar
+                    </a>
+
+                    <form asp-action="Delete">
+
+                        <input type="hidden"
+                               asp-for="IdMatricula" />
+
+                        <button type="submit"
+                                class="btn btn-danger">
+                            Eliminar Matricula
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
 
         </div>
 

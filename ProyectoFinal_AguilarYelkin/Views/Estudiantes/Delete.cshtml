@@ -1,68 +1,132 @@
 ﻿@model ProyectoFinal_AguilarYelkin.Models.Estudiante
 
 @{
-    ViewData["Title"] = "Eliminar";
+    ViewData["Title"] = "Eliminar Estudiante";
 }
 
 <div class="container mt-4">
 
-    <div class="card border-danger shadow-sm">
+    <div class="row justify-content-center">
 
-        <div class="card-header bg-danger text-white">
+        <div class="col-md-8">
 
-            <h3>Eliminar Estudiante</h3>
+            <div class="card shadow-sm">
 
-        </div>
+                <div class="card-header">
+                    <h3 class="mb-0">Eliminar Estudiante</h3>
+                </div>
 
-        <div class="card-body">
+                <div class="card-body">
 
-            <p>
+                    <h2 class="mb-3">
+                        @Model.Nombre @Model.Apellido
+                    </h2>
 
-                ¿Está seguro de eliminar este estudiante?
+                    <p class="text-muted">
+                        ¿Esta seguro de que desea eliminar este estudiante?
+                        Esta accion no se puede deshacer.
+                    </p>
 
-            </p>
+                    <hr />
 
-            <hr />
+                    <div class="row border-bottom py-3">
 
-            <dl class="row">
+                        <div class="col-md-5 fw-bold">
+                            Nombre
+                        </div>
 
-                <dt class="col-sm-3">Nombre</dt>
-                <dd class="col-sm-9">@Model.Nombre</dd>
+                        <div class="col-md-7">
+                            @Model.Nombre
+                        </div>
 
-                <dt class="col-sm-3">Apellido</dt>
-                <dd class="col-sm-9">@Model.Apellido</dd>
+                    </div>
 
-                <dt class="col-sm-3">Cédula</dt>
-                <dd class="col-sm-9">@Model.Cedula</dd>
+                    <div class="row border-bottom py-3">
 
-                <dt class="col-sm-3">Carrera</dt>
-                <dd class="col-sm-9">@Model.Carrera?.Nombre</dd>
+                        <div class="col-md-5 fw-bold">
+                            Apellido
+                        </div>
 
-            </dl>
+                        <div class="col-md-7">
+                            @Model.Apellido
+                        </div>
 
-        </div>
+                    </div>
 
-        <div class="card-footer text-end">
+                    <div class="row border-bottom py-3">
 
-            <form asp-action="Delete">
+                        <div class="col-md-5 fw-bold">
+                            Cedula
+                        </div>
 
-                <input type="hidden"
-                       asp-for="IdEstudiante" />
+                        <div class="col-md-7">
+                            @Model.Cedula
+                        </div>
 
-                <a asp-action="Index"
-                   class="btn btn-outline-secondary">
+                    </div>
 
-                    Cancelar
+                    <div class="row border-bottom py-3">
 
-                </a>
+                        <div class="col-md-5 fw-bold">
+                            Correo electronico
+                        </div>
 
-                <button class="btn btn-danger">
+                        <div class="col-md-7">
+                            @Model.Correo
+                        </div>
 
-                    Eliminar
+                    </div>
 
-                </button>
+                    <div class="row border-bottom py-3">
 
-            </form>
+                        <div class="col-md-5 fw-bold">
+                            Telefono
+                        </div>
+
+                        <div class="col-md-7">
+                            @(string.IsNullOrWhiteSpace(Model.Telefono)
+                                ? "No registrado"
+                                : Model.Telefono)
+                        </div>
+
+                    </div>
+
+                    <div class="row py-3">
+
+                        <div class="col-md-5 fw-bold">
+                            Carrera
+                        </div>
+
+                        <div class="col-md-7">
+                            @(Model.Carrera?.Nombre ?? "Sin carrera")
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="card-footer d-flex justify-content-between">
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Cancelar
+                    </a>
+
+                    <form asp-action="Delete">
+
+                        <input type="hidden"
+                               asp-for="IdEstudiante" />
+
+                        <button type="submit"
+                                class="btn btn-danger">
+                            Eliminar Estudiante
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
 
         </div>
 

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -6,6 +7,7 @@ using ProyectoFinal_AguilarYelkin.Models;
 
 namespace ProyectoFinal_AguilarYelkin.Controllers
 {
+    [Authorize]
     public class CursosController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -15,9 +17,9 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
             _context = context;
         }
 
-        //=========================
+        // =========================
         // INDEX
-        //=========================
+        // =========================
         public async Task<IActionResult> Index()
         {
             var cursos = await _context.Cursos
@@ -28,9 +30,9 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
             return View(cursos);
         }
 
-        //=========================
+        // =========================
         // DETAILS
-        //=========================
+        // =========================
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -47,9 +49,10 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
             return View(curso);
         }
 
-        //=========================
+        // =========================
         // CREATE
-        //=========================
+        // =========================
+        [Authorize(Roles = "Administrador")]
         public IActionResult Create()
         {
             CargarCombos();
@@ -59,24 +62,29 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Create(Curso curso)
         {
             if (ModelState.IsValid)
             {
                 _context.Add(curso);
+
                 await _context.SaveChangesAsync();
 
                 return RedirectToAction(nameof(Index));
             }
 
-            CargarCombos(curso.IdCarrera, curso.IdDocente);
+            CargarCombos(
+                curso.IdCarrera,
+                curso.IdDocente);
 
             return View(curso);
         }
 
-        //=========================
+        // =========================
         // EDIT
-        //=========================
+        // =========================
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -87,14 +95,19 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
             if (curso == null)
                 return NotFound();
 
-            CargarCombos(curso.IdCarrera, curso.IdDocente);
+            CargarCombos(
+                curso.IdCarrera,
+                curso.IdDocente);
 
             return View(curso);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, Curso curso)
+        [Authorize(Roles = "Administrador")]
+        public async Task<IActionResult> Edit(
+            int id,
+            Curso curso)
         {
             if (id != curso.IdCurso)
                 return NotFound();
@@ -104,6 +117,7 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
                 try
                 {
                     _context.Update(curso);
+
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
@@ -117,14 +131,17 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
-            CargarCombos(curso.IdCarrera, curso.IdDocente);
+            CargarCombos(
+                curso.IdCarrera,
+                curso.IdDocente);
 
             return View(curso);
         }
 
-        //=========================
+        // =========================
         // DELETE
-        //=========================
+        // =========================
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -141,8 +158,10 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
             return View(curso);
         }
 
-        [HttpPost, ActionName("Delete")]
+        [HttpPost]
+        [ActionName("Delete")]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var curso = await _context.Cursos.FindAsync(id);
@@ -150,17 +169,19 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
             if (curso != null)
             {
                 _context.Cursos.Remove(curso);
+
                 await _context.SaveChangesAsync();
             }
 
             return RedirectToAction(nameof(Index));
         }
 
-        //=========================
-        // MÉTODOS PRIVADOS
-        //=========================
-
-        private void CargarCombos(object? carreraSeleccionada = null, object? docenteSeleccionado = null)
+        // =========================
+        // METODOS PRIVADOS
+        // =========================
+        private void CargarCombos(
+            object? carreraSeleccionada = null,
+            object? docenteSeleccionado = null)
         {
             ViewBag.Carreras = new SelectList(
                 _context.Carreras,
@@ -177,7 +198,8 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
 
         private bool CursoExists(int id)
         {
-            return _context.Cursos.Any(c => c.IdCurso == id);
+            return _context.Cursos
+                .Any(c => c.IdCurso == id);
         }
     }
 }

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ProyectoFinal_AguilarYelkin.Data;
@@ -5,6 +6,7 @@ using ProyectoFinal_AguilarYelkin.Models;
 
 namespace ProyectoFinal_AguilarYelkin.Controllers
 {
+    [Authorize]
     public class DocentesController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -42,6 +44,7 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
         //=========================
         // CREATE
         //=========================
+        [Authorize(Roles = "Administrador")]
         public IActionResult Create()
         {
             return View();
@@ -49,6 +52,7 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Create(Docente docente)
         {
             if (ModelState.IsValid)
@@ -65,6 +69,7 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
         //=========================
         // EDIT
         //=========================
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -80,6 +85,7 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Edit(int id, Docente docente)
         {
             if (id != docente.IdDocente)
@@ -109,6 +115,7 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
         //=========================
         // DELETE
         //=========================
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -123,8 +130,10 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
             return View(docente);
         }
 
-        [HttpPost, ActionName("Delete")]
+        [HttpPost]
+        [ActionName("Delete")]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var docente = await _context.Docentes.FindAsync(id);

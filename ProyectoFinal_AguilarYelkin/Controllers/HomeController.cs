@@ -1,33 +1,31 @@
 using Microsoft.AspNetCore.Mvc;
-using ProyectoFinal_AguilarYelkin.Models;
-using System.Diagnostics;
+using ProyectoFinal_AguilarYelkin.Data;
 
 namespace ProyectoFinal_AguilarYelkin.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly ILogger<HomeController> _logger;
+        private readonly ApplicationDbContext _context;
 
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(ApplicationDbContext context)
         {
-            _logger = logger;
+            _context = context;
         }
 
-        // Página principal
         public IActionResult Index()
         {
-            ViewData["Title"] = "Inicio";
+            ViewBag.Carreras = _context.Carreras.Count();
+            ViewBag.Docentes = _context.Docentes.Count();
+            ViewBag.Cursos = _context.Cursos.Count();
+            ViewBag.Estudiantes = _context.Estudiantes.Count();
+            ViewBag.Matriculas = _context.Matriculas.Count();
+
             return View();
         }
 
-        // Página de error
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
+        public IActionResult Privacy()
         {
-            return View(new ErrorViewModel
-            {
-                RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier
-            });
+            return View();
         }
     }
 }

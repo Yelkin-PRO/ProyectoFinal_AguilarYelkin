@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ProyectoFinal_AguilarYelkin.Data;
@@ -5,6 +6,7 @@ using ProyectoFinal_AguilarYelkin.Models;
 
 namespace ProyectoFinal_AguilarYelkin.Controllers
 {
+    [Authorize]
     public class CarrerasController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -42,6 +44,8 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
         //=========================
         // CREATE
         //=========================
+
+        [Authorize(Roles = "Administrador")]
         public IActionResult Create()
         {
             return View();
@@ -49,6 +53,7 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Create(Carrera carrera)
         {
             if (ModelState.IsValid)
@@ -65,6 +70,8 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
         //=========================
         // EDIT
         //=========================
+
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -80,6 +87,7 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Edit(int id, Carrera carrera)
         {
             if (id != carrera.IdCarrera)
@@ -109,6 +117,8 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
         //=========================
         // DELETE
         //=========================
+
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -123,8 +133,10 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
             return View(carrera);
         }
 
-        [HttpPost, ActionName("Delete")]
+        [HttpPost]
+        [ActionName("Delete")]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var carrera = await _context.Carreras.FindAsync(id);
@@ -137,6 +149,10 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+
+        //=========================
+        // VALIDAR EXISTENCIA
+        //=========================
 
         private bool CarreraExists(int id)
         {

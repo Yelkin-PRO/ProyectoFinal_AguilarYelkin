@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using ProyectoFinal_AguilarYelkin.Data;
@@ -6,6 +7,7 @@ using ProyectoFinal_AguilarYelkin.Models;
 
 namespace ProyectoFinal_AguilarYelkin.Controllers
 {
+    [Authorize]
     public class MatriculasController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -38,7 +40,8 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
             var matricula = await _context.Matriculas
                 .Include(m => m.Estudiante)
                 .Include(m => m.Curso)
-                .FirstOrDefaultAsync(m => m.IdMatricula == id);
+                .FirstOrDefaultAsync(
+                    m => m.IdMatricula == id);
 
             if (matricula == null)
                 return NotFound();
@@ -49,19 +52,25 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
         //==========================
         // CREATE
         //==========================
+
+        [Authorize(Roles = "Administrador")]
         public IActionResult Create()
         {
             CargarCombos();
+
             return View();
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(Matricula matricula)
+        [Authorize(Roles = "Administrador")]
+        public async Task<IActionResult> Create(
+            Matricula matricula)
         {
             if (ModelState.IsValid)
             {
                 _context.Add(matricula);
+
                 await _context.SaveChangesAsync();
 
                 return RedirectToAction(nameof(Index));
@@ -75,12 +84,15 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
         //==========================
         // EDIT
         //==========================
+
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
                 return NotFound();
 
-            var matricula = await _context.Matriculas.FindAsync(id);
+            var matricula =
+                await _context.Matriculas.FindAsync(id);
 
             if (matricula == null)
                 return NotFound();
@@ -92,7 +104,10 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, Matricula matricula)
+        [Authorize(Roles = "Administrador")]
+        public async Task<IActionResult> Edit(
+            int id,
+            Matricula matricula)
         {
             if (id != matricula.IdMatricula)
                 return NotFound();
@@ -100,6 +115,7 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
             if (ModelState.IsValid)
             {
                 _context.Update(matricula);
+
                 await _context.SaveChangesAsync();
 
                 return RedirectToAction(nameof(Index));
@@ -113,6 +129,8 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
         //==========================
         // DELETE
         //==========================
+
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -121,7 +139,8 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
             var matricula = await _context.Matriculas
                 .Include(m => m.Estudiante)
                 .Include(m => m.Curso)
-                .FirstOrDefaultAsync(m => m.IdMatricula == id);
+                .FirstOrDefaultAsync(
+                    m => m.IdMatricula == id);
 
             if (matricula == null)
                 return NotFound();
@@ -129,15 +148,20 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
             return View(matricula);
         }
 
-        [HttpPost, ActionName("Delete")]
+        [HttpPost]
+        [ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
+        [Authorize(Roles = "Administrador")]
+        public async Task<IActionResult> DeleteConfirmed(
+            int id)
         {
-            var matricula = await _context.Matriculas.FindAsync(id);
+            var matricula =
+                await _context.Matriculas.FindAsync(id);
 
             if (matricula != null)
             {
                 _context.Matriculas.Remove(matricula);
+
                 await _context.SaveChangesAsync();
             }
 
@@ -145,9 +169,8 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
         }
 
         //==========================
-        // MÉTODOS PRIVADOS
+        // METODOS PRIVADOS
         //==========================
-
         private void CargarCombos()
         {
             ViewBag.Estudiantes = new SelectList(

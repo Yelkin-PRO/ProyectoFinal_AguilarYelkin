@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using ProyectoFinal_AguilarYelkin.Data;
@@ -6,6 +7,7 @@ using ProyectoFinal_AguilarYelkin.Models;
 
 namespace ProyectoFinal_AguilarYelkin.Controllers
 {
+    [Authorize]
     public class EstudiantesController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -47,19 +49,24 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
         //==============================
         // CREATE
         //==============================
+
+        [Authorize(Roles = "Administrador")]
         public IActionResult Create()
         {
             CargarCarreras();
+
             return View();
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Create(Estudiante estudiante)
         {
             if (ModelState.IsValid)
             {
                 _context.Add(estudiante);
+
                 await _context.SaveChangesAsync();
 
                 return RedirectToAction(nameof(Index));
@@ -73,6 +80,8 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
         //==============================
         // EDIT
         //==============================
+
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -90,7 +99,10 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, Estudiante estudiante)
+        [Authorize(Roles = "Administrador")]
+        public async Task<IActionResult> Edit(
+            int id,
+            Estudiante estudiante)
         {
             if (id != estudiante.IdEstudiante)
                 return NotFound();
@@ -100,6 +112,7 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
                 try
                 {
                     _context.Update(estudiante);
+
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
@@ -121,6 +134,8 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
         //==============================
         // DELETE
         //==============================
+
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -136,15 +151,19 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
             return View(estudiante);
         }
 
-        [HttpPost, ActionName("Delete")]
+        [HttpPost]
+        [ActionName("Delete")]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var estudiante = await _context.Estudiantes.FindAsync(id);
+            var estudiante =
+                await _context.Estudiantes.FindAsync(id);
 
             if (estudiante != null)
             {
                 _context.Estudiantes.Remove(estudiante);
+
                 await _context.SaveChangesAsync();
             }
 
@@ -152,7 +171,7 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
         }
 
         //==============================
-        // MÉTODOS PRIVADOS
+        // METODOS PRIVADOS
         //==============================
 
         private void CargarCarreras(object? seleccionado = null)
@@ -166,7 +185,8 @@ namespace ProyectoFinal_AguilarYelkin.Controllers
 
         private bool EstudianteExists(int id)
         {
-            return _context.Estudiantes.Any(e => e.IdEstudiante == id);
+            return _context.Estudiantes
+                .Any(e => e.IdEstudiante == id);
         }
     }
 }

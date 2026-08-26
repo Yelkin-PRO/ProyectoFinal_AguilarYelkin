@@ -1,75 +1,113 @@
 ﻿@model ProyectoFinal_AguilarYelkin.Models.Matricula
 
 @{
-    ViewData["Title"] = "Detalle";
+    ViewData["Title"] = "Detalles de la Matricula";
 }
 
 <div class="container mt-4">
 
-    <div class="card shadow-sm">
+    <div class="row justify-content-center">
 
-        <div class="card-header">
+        <div class="col-md-8">
 
-            <h3>Detalle de la Matrícula</h3>
+            <div class="card shadow-sm">
 
-        </div>
+                <div class="card-header">
+                    <h3 class="mb-0">Detalles de la Matricula</h3>
+                </div>
 
-        <div class="card-body">
+                <div class="card-body">
 
-            <dl class="row">
+                    <h2 class="mb-4">
+                        Matricula #@Model.IdMatricula
+                    </h2>
 
-                <dt class="col-sm-3">
-                    Estudiante
-                </dt>
+                    <div class="row border-bottom py-3">
 
-                <dd class="col-sm-9">
-                    @Model.Estudiante?.Nombre @Model.Estudiante?.Apellido
-                </dd>
+                        <div class="col-md-5 fw-bold">
+                            Estudiante
+                        </div>
 
-                <dt class="col-sm-3">
-                    Curso
-                </dt>
+                        <div class="col-md-7">
 
-                <dd class="col-sm-9">
-                    @Model.Curso?.Nombre
-                </dd>
+                            @(Model.Estudiante != null
+                                ? Model.Estudiante.Nombre + " " +
+                                  Model.Estudiante.Apellido
+                                : "Sin estudiante")
 
-                <dt class="col-sm-3">
-                    Fecha
-                </dt>
+                        </div>
 
-                <dd class="col-sm-9">
-                    @Model.Fecha.ToShortDateString()
-                </dd>
+                    </div>
 
-                <dt class="col-sm-3">
-                    Estado
-                </dt>
+                    <div class="row border-bottom py-3">
 
-                <dd class="col-sm-9">
-                    @Model.Estado
-                </dd>
+                        <div class="col-md-5 fw-bold">
+                            Curso
+                        </div>
 
-            </dl>
+                        <div class="col-md-7">
 
-        </div>
+                            @(Model.Curso?.Nombre ?? "Sin curso")
 
-        <div class="card-footer text-end">
+                        </div>
 
-            <a asp-action="Edit"
-               asp-route-id="@Model.IdMatricula"
-               class="btn btn-primary">
+                    </div>
 
-                Editar
+                    <div class="row border-bottom py-3">
 
-            </a>
+                        <div class="col-md-5 fw-bold">
+                            Fecha de matricula
+                        </div>
 
-            <a asp-action="Index"
-               class="btn btn-outline-secondary">
+                        <div class="col-md-7">
+                            @Model.Fecha.ToString("dd/MM/yyyy")
+                        </div>
 
-                Volver
+                    </div>
 
-            </a>
+                    <div class="row py-3">
+
+                        <div class="col-md-5 fw-bold">
+                            Estado
+                        </div>
+
+                        <div class="col-md-7">
+
+                            @if (Model.Estado == "Activa")
+                            {
+                                <span class="badge bg-success">
+                                    Activa
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">
+                                    @Model.Estado
+                                </span>
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="card-footer d-flex justify-content-between">
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Volver
+                    </a>
+
+                    <a asp-action="Edit"
+                       asp-route-id="@Model.IdMatricula"
+                       class="btn btn-primary">
+                        Editar Matricula
+                    </a>
+
+                </div>
+
+            </div>
 
         </div>
 

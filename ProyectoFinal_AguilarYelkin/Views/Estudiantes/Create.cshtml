@@ -13,77 +13,121 @@
             <div class="card shadow-sm">
 
                 <div class="card-header">
-
-                    <h3>Registrar Estudiante</h3>
-
+                    <h3 class="mb-0">Registrar Estudiante</h3>
                 </div>
 
                 <div class="card-body">
 
+                    <p class="text-muted">
+                        Complete la informacion para registrar un nuevo estudiante.
+                    </p>
+
                     <form asp-action="Create">
 
                         <div asp-validation-summary="ModelOnly"
-                             class="text-danger"></div>
+                             class="text-danger mb-3">
+                        </div>
 
                         <div class="mb-3">
 
-                            <label asp-for="Nombre"></label>
+                            <label asp-for="Nombre"
+                                   class="form-label">
+                                Nombre
+                            </label>
 
                             <input asp-for="Nombre"
                                    class="form-control" />
 
                             <span asp-validation-for="Nombre"
-                                  class="text-danger"></span>
+                                  class="text-danger">
+                            </span>
 
                         </div>
 
                         <div class="mb-3">
 
-                            <label asp-for="Apellido"></label>
+                            <label asp-for="Apellido"
+                                   class="form-label">
+                                Apellido
+                            </label>
 
                             <input asp-for="Apellido"
                                    class="form-control" />
 
+                            <span asp-validation-for="Apellido"
+                                  class="text-danger">
+                            </span>
+
                         </div>
 
                         <div class="mb-3">
 
-                            <label asp-for="Cedula"></label>
+                            <label asp-for="Cedula"
+                                   class="form-label">
+                                Cedula
+                            </label>
 
                             <input asp-for="Cedula"
                                    class="form-control" />
 
+                            <span asp-validation-for="Cedula"
+                                  class="text-danger">
+                            </span>
+
                         </div>
 
                         <div class="mb-3">
 
-                            <label asp-for="Correo"></label>
+                            <label asp-for="Correo"
+                                   class="form-label">
+                                Correo electronico
+                            </label>
 
                             <input asp-for="Correo"
                                    class="form-control" />
 
+                            <span asp-validation-for="Correo"
+                                  class="text-danger">
+                            </span>
+
                         </div>
 
                         <div class="mb-3">
 
-                            <label asp-for="Telefono"></label>
+                            <label asp-for="Telefono"
+                                   class="form-label">
+                                Telefono
+                            </label>
 
                             <input asp-for="Telefono"
                                    class="form-control" />
+
+                            <span asp-validation-for="Telefono"
+                                  class="text-danger">
+                            </span>
 
                         </div>
 
                         <div class="mb-4">
 
-                            <label asp-for="IdCarrera"></label>
+                            <label asp-for="IdCarrera"
+                                   class="form-label">
+                                Carrera
+                            </label>
 
                             <select asp-for="IdCarrera"
                                     asp-items="ViewBag.Carreras"
                                     class="form-select">
 
-                                <option value="">Seleccione una carrera</option>
+                                <option value="">
+                                    Seleccione una carrera
+                                </option>
 
                             </select>
+
+                            <span asp-validation-for="IdCarrera"
+                                  class="text-danger">
+                            </span>
 
                         </div>
 
@@ -91,15 +135,12 @@
 
                             <a asp-action="Index"
                                class="btn btn-outline-secondary">
-
                                 Volver
-
                             </a>
 
-                            <button class="btn btn-primary">
-
+                            <button type="submit"
+                                    class="btn btn-primary">
                                 Guardar Estudiante
-
                             </button>
 
                         </div>
